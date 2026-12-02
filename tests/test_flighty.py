@@ -95,8 +95,9 @@ class ListFlightsTest(FixtureDB):
 
 class SearchFlightsTest(FixtureDB):
     def test_friend_rows_are_labelled_and_own_rows_are_not(self):
-        """19 Nov 2026: search_flights listed amr*'s DL1999 beside Joseph's AA6957
-        with no owner label, and it was reported to him as a clash."""
+        """Regression: search_flights listed a friend's XX456 beside the owner's XX123
+        (two travellers on a connecting itinerary, same day) with no owner label,
+        and the pair was reported as a clash."""
         self.add_owner_flight("243", 2)
         conn = sqlite3.connect(self.db)
         dep = int((datetime.now(timezone.utc) + timedelta(days=2)).timestamp())
